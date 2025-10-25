@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kilas Nusantara — Portal Berita Modern</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header__content">
+      <h1 class="logo">Kilas <span>Nusantara</span></h1>
+      <button id="navToggle" class="burger">☰</button>
+      <nav class="nav" id="navMenu">
+        <ul>
+          <li><a href="#">Beranda</a></li>
+          <li><a href="#">Nasional</a></li>
+          <li><a href="#">Teknologi</a></li>
+          <li><a href="#">Olahraga</a></li>
+          <li><a href="#">Hiburan</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="headline">
+    <div class="container headline__content">
+      <div class="headline__main">
+        <img src="image/beritautama.png" alt="Berita Utama">
+        <div class="headline__overlay">
+          <h2>Transformasi Digital di Indonesia Makin Pesat</h2>
+          <p>
+            Transformasi digital di Indonesia makin pesat, ditandai dengan penetrasi teknologi yang semakin luas di berbagai sektor, mulai dari pendidikan, pemerintahan, hingga industri, sekaligus mendorong inovasi, efisiensi operasional, dan akses layanan digital yang lebih mudah bagi masyarakat. Perkembangan ini juga membuka peluang ekonomi baru dan memperkuat daya saing Indonesia di kancah global.
+          </p> <br>
+          <a href="detail.html" class="btn">Baca Selengkapnya</a>
+        </div>
+      </div>
+      <div class="headline__side">
+        <article><a href="#"><h4>Ekonomi Indonesia Tumbuh 5,3% di Kuartal Ketiga</h4></a></article>
+        <article><a href="#"><h4>AI Dipakai untuk Prediksi Cuaca Ekstrem</h4></a></article>
+        <article><a href="#"><h4>Timnas Indonesia Siap Hadapi Turnamen Asia</h4></a></article>
+        <article><a href="#"><h4>Basic Rp49.000/bulan, akses 20 berita per hari dengan notifikasi</h4></a></article>
+        <article><a href="#"><h4>Corporate/Enterprise Rp499.000/bulan, untuk multi-user, laporan mingguan, dan integrasi API</h4></a></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- BERITA TERBARU -->
+  <section class="news">
+    <div class="container">
+      <h2 class="section-title">Berita Terbaru</h2>
+      <div class="news__grid">
+        <article class="news__card" data-fade>
+          <img src="image/01.png" alt="01">
+          <div class="news__info">
+            <h3>Pemerintah Luncurkan Program Ekonomi Hijau</h3>
+            <p>
+              Pemerintah meluncurkan program ekonomi hijau sebagai langkah strategis untuk mendorong pertumbuhan berkelanjutan, menjaga kelestarian lingkungan, serta menciptakan lapangan kerja baru di sektor ramah lingkungan.
+            </p>
+          </div>
+        </article>
+
+        <article class="news__card" data-fade>
+          <img src="image/02.png" alt="02">
+          <div class="news__info">
+            <h3>AI dan Robotika Mewarnai Dunia Industri 2025</h3>
+            <p>
+              AI dan robotika semakin mewarnai dunia industri pada tahun 2025 dengan menghadirkan efisiensi tinggi, otomatisasi canggih, dan inovasi berkelanjutan yang mengubah cara kerja manusia serta mendorong kemajuan ekonomi global.
+            </p>
+          </div>
+        </article>
+
+        <article class="news__card" data-fade>
+          <img src="image/03.png" alt="03">
+          <div class="news__info">
+            <h3>Atlet Muda Indonesia Torehkan Rekor Dunia</h3>
+            <p>
+              Atlet muda Indonesia berhasil mencetak rekor dunia dan mengharumkan nama bangsa di ajang internasional, menunjukkan potensi besar generasi penerus olahraga Tanah Air serta menjadi inspirasi bagi atlet muda lainnya untuk terus berprestasi.
+            </p>
+          </div>
+        </article>
+
+        <article class="news__card" data-fade>
+          <img src="image/04.png" alt="04">
+          <div class="news__info">
+            <h3>Rusia bela Indonesia tolak atlet Israel, kritik standar ganda IOC</h3>
+            <p>
+              Rusia mendukung sikap Indonesia yang menolak atlet Israel dan menilai IOC bersikap standar ganda dalam menegakkan aturan olahraga, karena dinilai tidak adil dan dipengaruhi kepentingan politik.
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section> <br>
+
+    <!-- FOOTER -->
+    <footer class="footer"> 
+        <p>&copy; <span id="year"></span> <b>Kilas Nusantara</b> — Portal Berita</p>
+    </footer>
+
+
+  <!-- FULLSCREEN LOADING -->
+  <div id="loadingOverlay">
+    <div class="spinner"></div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

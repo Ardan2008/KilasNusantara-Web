@@ -1,0 +1,468 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+// 🎨 VARIABEL
+$primary: #ff2d2d;
+$light-bg: #f8f9fa;
+$white: #fff;
+$text: #222;
+$shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+// 🌈 BACKGROUND 3D EFFECT
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow-x: hidden; // penting agar tidak ada scroll horizontal
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at 20% 20%, #ffffff 0%, #f0f0f0 30%, #e6e6e6 60%, #fefefe 100%);
+  color: $text;
+  line-height: 1.7;
+  perspective: 1000px;
+  animation: bgMove 15s ease-in-out infinite alternate;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: -10%;
+    left: -10%;
+    width: 120%;
+    height: 120%;
+    z-index: -1;
+    background: radial-gradient(circle at 30% 30%, rgba(255, 45, 45, 0.08), transparent 70%),
+                radial-gradient(circle at 80% 80%, rgba(0, 0, 0, 0.05), transparent 80%);
+    filter: blur(80px);
+    transform: rotate3d(1, 1, 0, 15deg);
+    animation: floatBg 20s ease-in-out infinite alternate;
+  }
+}
+
+// 🔄 RESET
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.container {
+  width: min(90%, 1200px);
+  margin-inline: auto;
+  flex: 1;
+  overflow: hidden;
+}
+
+// 🔝 HEADER
+.header {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  box-shadow: $shadow;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  transition: all 0.3s ease;
+
+  &__content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 0;
+  }
+
+  .logo {
+  font-size: 2rem;
+  font-weight: 800;
+  color: $primary;
+  letter-spacing: 2px;
+  transform-style: preserve-3d;
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+  animation: wiggle 3s ease-in-out infinite; 
+  text-shadow: 0 0 8px rgba($primary, 0.6), 0 0 15px rgba($primary, 0.3), 0 0 20px rgba($primary, 0.2);
+  transition: all 0.4s ease;
+
+  span {
+    color: $text;
+    transition: all 0.4s ease;
+  }
+
+  &:hover {
+    color: lighten($primary, 10%);
+    transform: scale(1.1) rotate3d(0, 1, 0, 10deg);
+    text-shadow: 0 0 12px rgba($primary, 0.8), 0 0 20px rgba($primary, 0.5), 0 0 25px rgba($primary, 0.3);
+
+    span {
+      color: darken($text, 10%);
+    }
+  }
+}
+
+// 🎯 ANIMASI GOYANG (wiggle)
+@keyframes wiggle {
+  0% { transform: rotateZ(0deg); }
+  15% { transform: rotateZ(2deg); }
+  30% { transform: rotateZ(-2deg); }
+  45% { transform: rotateZ(2deg); }
+  60% { transform: rotateZ(-1deg); }
+  75% { transform: rotateZ(1deg); }
+  100% { transform: rotateZ(0deg); }
+}
+
+  }
+
+  .burger {
+    display: none;
+    font-size: 1.8rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: $primary;
+    transition: transform 0.4s ease, opacity 0.3s;
+
+    &:hover {
+      transform: rotate(90deg) scale(1.2);
+    }
+  }
+
+  .nav {
+    ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+
+      li a {
+        text-decoration: none;
+        color: $text;
+        font-weight: 500;
+        position: relative;
+        transition: all 0.3s ease;
+        transform-style: preserve-3d;
+
+        &:hover {
+          color: $primary;
+          transform: translateZ(5px);
+        }
+
+        &::after {
+          content: "";
+          position: absolute;
+          left: 0;
+          bottom: -3px;
+          width: 0;
+          height: 2px;
+          background: $primary;
+          transition: width 0.3s;
+        }
+
+        &:hover::after {
+          width: 100%;
+        }
+      }
+    }
+  }
+
+
+// 📰 HEADLINE
+.headline {
+  margin-top: 2rem;
+
+  &__content {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1rem;
+    overflow: hidden;
+  }
+
+  &__main {
+    position: relative;
+    border-radius: .6rem;
+    overflow: hidden;
+    transform-style: preserve-3d;
+
+    img {
+      width: 100%;
+      height: 100%;
+      border-radius: .6rem;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+      transform: translateZ(0);
+    }
+
+    &:hover img {
+      transform: scale(1.05) rotate3d(1, 1, 0, 3deg);
+    }
+
+    .headline__overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 2rem;
+      background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.8));
+      color: $white;
+      opacity: 0; // default overlay tersembunyi
+      transition: opacity 0.4s ease; // smooth muncul
+
+      h2 {
+        font-size: 1.8rem;
+        margin-bottom: .5rem;
+        animation: fadeDown 0.8s ease;
+      }
+
+      p {
+        font-size: 1rem;
+        opacity: 0.9;
+      }
+    }
+
+    // overlay muncul saat hover
+    &:hover .headline__overlay {
+      opacity: 1;
+    }
+  }
+
+  &__side article {
+    background: $white;
+    padding: 1rem;
+    border-radius: .5rem;
+    margin-bottom: .8rem;
+    box-shadow: $shadow;
+    transition: transform 0.4s ease;
+
+    &:hover {
+      transform: translateY(-5px) scale(1.02) rotate3d(1, 0, 0, 3deg);
+    }
+
+    a {
+      text-decoration: none;
+      color: $text;
+      font-weight: 600;
+
+      &:hover {
+        color: $primary;
+      }
+    }
+  }
+}
+
+// ⚡ LOADING OVERLAY
+#loadingOverlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease;
+}
+
+#loadingOverlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.spinner {
+  width: 60px;
+  height: 60px;
+  border: 6px solid rgba(255,45,45,0.2);
+  border-top: 6px solid $primary;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+
+
+// 🗞️ BERITA TERBARU
+.section-title {
+  margin: 3rem 0 1.5rem;
+  border-left: 5px solid $primary;
+  border-radius: 20px;
+  padding-left: .7rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.news__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  overflow: hidden;
+}
+
+.news__card {
+  background: $white;
+  border-radius: .6rem;
+  overflow: hidden;
+  box-shadow: $shadow;
+  transform: translateY(20px) rotate3d(1, 1, 0, 1deg);
+  opacity: 0;
+  transition: all 0.6s ease-out;
+
+  &.visible {
+    transform: translateY(0) rotate3d(0, 0, 0, 0deg);
+    opacity: 1;
+  }
+
+  &:hover {
+    transform: translateY(-8px) scale(1.03);
+  }
+
+  img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .news__info {
+    padding: 1rem;
+
+    h3 {
+      font-size: 1rem;
+      margin-bottom: .5rem;
+      color: $primary;
+    }
+
+    p {
+      font-size: .9rem;
+      color: #555;
+    }
+  }
+}
+
+// 🔘 BUTTON
+.btn {
+  display: inline-block;
+  background: $primary;
+  color: $white;
+  padding: .6rem 1.2rem;
+  border-radius: .3rem;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  transform-style: preserve-3d;
+
+  &:hover {
+    background: darken($primary, 8%);
+    transform: translateZ(10px) scale(1.05);
+    box-shadow: 0 6px 12px rgba(255, 45, 45, 0.3);
+  }
+}
+
+// ⚡ ANIMASI
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatBg {
+  0% {
+    transform: rotate3d(1, 1, 0, 10deg) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: rotate3d(1, 1, 0, -10deg) translate3d(20px, 20px, 0);
+  }
+}
+
+@keyframes bgMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+// FOOTER
+.footer {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  color: black;
+  text-align: center;
+  padding: 3rem 1rem; 
+  margin-top: auto;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  border-radius: 1rem 1rem 0 0;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 45, 45, 0.1));
+    animation: footerGlow 8s linear infinite;
+    pointer-events: none;
+  }
+
+  p {
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+}
+
+
+
+// 📱 RESPONSIVE
+@media (max-width: 768px) {
+  .headline__content {
+    grid-template-columns: 1fr;
+  }
+
+  .header {
+    .burger {
+      display: block;
+    }
+  }
+
+  .nav {
+    display: none;
+
+    &.active {
+      display: block;
+      background: $white;
+      position: absolute;
+      top: 70px;
+      left: 0;
+      width: 100%;
+      padding: 1rem 0;
+      box-shadow: $shadow;
+      animation: fadeDown 0.4s ease;
+
+      ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+      }
+    }
+  }
+}
